@@ -7,7 +7,7 @@ amb certa configuració precarregada (CLAUDE.md i settings.json).
 
 ```shell
 $ ./init.sh
-$ incus exec claudibox -- sudo -iu bofh
+$ incus exec claudibox -- sudo -iu $(id -un)
 $ cd workspace/project
 $ claude
 ```
@@ -15,7 +15,7 @@ $ claude
 Es pot crear un alias a `~/.bashrc` per no haver de recordar la comanda exec:
 
 ```shell
-alias claudibox='incus exec claudibox -- sudo -iu bofh'
+alias claudibox='incus exec claudibox -- sudo -iu $(id -un)'
 ```
 
 Docker i Incus poden tenir conflictes de xarxa si corren al mateix host.
@@ -34,7 +34,7 @@ Font: https://linuxcontainers.org/incus/docs/main/howto/network_bridge_firewalld
 
 * El host és una màquina Linux i té [Incus](https://linuxcontainers.org/incus/docs/main/installing/#installing) instal·lat.
 * Els projectes de git del host estan tots a `$HOME/workspace`
-* L'usuari del host té UID 1000
+* L'script `init.sh` mapeja automàticament l'UID del host al UID 1000 del contenidor
 
 ## Gestió del contenidor
 
