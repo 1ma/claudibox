@@ -131,6 +131,17 @@ write_files:
         "effortLevel": "medium",
         "theme": "dark"
       }
+  - path: /home/__USER__/.config/git/ignore
+    owner: __USER__:__USER__
+    permissions: "0644"
+    defer: true
+    content: |
+      .claude/
+      .idea/
+      .vscode/
+      aviam/
+      vendor/
+
   - path: /home/__USER__/.erlang
     owner: __USER__:__USER__
     permissions: "0644"
